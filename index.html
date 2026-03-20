@@ -1,0 +1,1528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Clockwise vs. Reclaim.ai</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --green: #039861;
+      --green-hover: #056049;
+      --forest: #003F2E;
+      --lime: #B6FF80;
+      --cream: #FDF9F7;
+      --white: #FFFFFF;
+      --text-primary: #2B2B2B;
+      --text-secondary: #575757;
+      --border: #A6A6A6;
+      --divider: #D6D6D6;
+      --radius-btn: 0.625rem;
+      --radius-card: 0.625rem;
+      --radius-pill: 30px;
+      --shadow-featured: 32px 32px 12px 0 rgba(0, 43, 26, 0.25);
+      --transition: 250ms ease;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      font-size: 15px;
+      line-height: 1.6;
+      color: var(--text-primary);
+      background: var(--cream);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* ── DOT GRID BACKGROUND ─────────────────────────── */
+    .dot-grid {
+      background-image: radial-gradient(circle, #C8DDD6 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+
+    /* ── NAV ─────────────────────────────────────────── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(253, 249, 247, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--divider);
+      padding: 0 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 60px;
+    }
+
+    .nav-logo {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--forest);
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .nav-logo-icon {
+      width: 28px;
+      height: 28px;
+      background: var(--forest);
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .nav-logo-icon svg { display: block; }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .nav-pill {
+      background: rgba(3, 152, 97, 0.1);
+      color: var(--green);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.25rem 0.75rem;
+      border-radius: var(--radius-pill);
+    }
+
+    .btn-primary {
+      background: var(--green);
+      color: #fff;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.875rem;
+      font-weight: 600;
+      padding: 0.5rem 1.125rem;
+      border-radius: var(--radius-btn);
+      border: none;
+      cursor: pointer;
+      transition: background var(--transition);
+      text-decoration: none;
+      display: inline-block;
+    }
+    .btn-primary:hover { background: var(--green-hover); }
+
+    .btn-secondary {
+      background: var(--white);
+      color: var(--forest);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.875rem;
+      font-weight: 600;
+      padding: 0.5rem 1.125rem;
+      border-radius: var(--radius-btn);
+      border: 1px solid var(--forest);
+      cursor: pointer;
+      transition: background var(--transition), color var(--transition);
+      text-decoration: none;
+      display: inline-block;
+    }
+    .btn-secondary:hover { background: var(--forest); color: #fff; }
+
+    /* ── HERO ────────────────────────────────────────── */
+    .hero {
+      padding: 5rem 2rem 4rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--white);
+      border: 1px solid var(--divider);
+      border-radius: var(--radius-pill);
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      padding: 0.35rem 0.875rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .hero-eyebrow-dot {
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: var(--green);
+    }
+
+    .hero h1 {
+      font-size: clamp(2.2rem, 5vw, 3.5rem);
+      font-weight: 700;
+      color: var(--forest);
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      max-width: 760px;
+      margin: 0 auto 1.25rem;
+    }
+
+    .hero h1 em {
+      font-style: normal;
+      color: var(--green);
+    }
+
+    .hero-sub {
+      font-size: 1.0625rem;
+      color: var(--text-secondary);
+      max-width: 540px;
+      margin: 0 auto 2.25rem;
+      line-height: 1.65;
+    }
+
+    .hero-ctas {
+      display: flex;
+      gap: 0.75rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    /* ── STATS BAR ───────────────────────────────────── */
+    .stats-bar {
+      background: var(--white);
+      border-top: 1px solid var(--divider);
+      border-bottom: 1px solid var(--divider);
+      padding: 2.5rem 2rem;
+    }
+
+    .stats-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      text-align: center;
+    }
+
+    .stat-value {
+      font-size: 2.25rem;
+      font-weight: 700;
+      color: var(--forest);
+      letter-spacing: -0.03em;
+      line-height: 1;
+      margin-bottom: 0.4rem;
+    }
+
+    .stat-value span { color: var(--green); }
+
+    .stat-label {
+      font-size: 0.8125rem;
+      color: var(--text-secondary);
+      font-weight: 400;
+    }
+
+    /* ── SECTION SCAFFOLDING ─────────────────────────── */
+    section { padding: 5rem 2rem; }
+    .section-inner { max-width: 960px; margin: 0 auto; }
+
+    .section-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--green);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 0.75rem;
+    }
+
+    .section-title {
+      font-size: clamp(1.6rem, 3.5vw, 2.25rem);
+      font-weight: 700;
+      color: var(--forest);
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+      margin-bottom: 1rem;
+    }
+
+    .section-sub {
+      font-size: 1rem;
+      color: var(--text-secondary);
+      max-width: 540px;
+      line-height: 1.65;
+    }
+
+    /* ── TABS ────────────────────────────────────────── */
+    .tab-bar {
+      display: flex;
+      gap: 0.25rem;
+      background: var(--white);
+      border: 1px solid var(--divider);
+      border-radius: var(--radius-pill);
+      padding: 0.25rem;
+      width: fit-content;
+      margin: 2.5rem auto 0;
+    }
+
+    .tab-btn {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      padding: 0.45rem 1.125rem;
+      border-radius: 20px;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: background var(--transition), color var(--transition);
+    }
+
+    .tab-btn.active {
+      background: var(--forest);
+      color: var(--white);
+    }
+
+    .tab-btn:not(.active):hover { background: var(--cream); color: var(--forest); }
+
+    /* ── COMPARISON TABLE ────────────────────────────── */
+    .comparison-wrap {
+      margin-top: 3rem;
+    }
+
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    .compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--white);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.06), 0 4px 16px rgba(0,63,46,0.06);
+    }
+
+    .compare-table thead tr {
+      background: var(--forest);
+    }
+
+    .compare-table thead th {
+      padding: 1.25rem 1.5rem;
+      text-align: left;
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: #fff;
+    }
+
+    .compare-table thead th:not(:first-child) {
+      text-align: center;
+      min-width: 160px;
+    }
+
+    .col-cw { color: var(--lime) !important; }
+
+    .compare-table tbody tr {
+      border-bottom: 1px solid #F0EDE9;
+      transition: background var(--transition);
+    }
+    .compare-table tbody tr:last-child { border-bottom: none; }
+    .compare-table tbody tr:hover { background: #F5F2EF; }
+
+    .compare-table td {
+      padding: 1.0625rem 1.5rem;
+      font-size: 0.875rem;
+      vertical-align: middle;
+    }
+
+    .compare-table td:first-child {
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .compare-table td:not(:first-child) { text-align: center; }
+
+    .category-row td {
+      background: #F0EDE9;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      padding: 0.625rem 1.5rem;
+    }
+
+    .check { color: var(--green); font-size: 1.1rem; }
+    .cross { color: #C5392E; font-size: 1.1rem; }
+    .partial { color: #C88B00; font-size: 1.1rem; }
+
+    .badge-win {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      background: rgba(3, 152, 97, 0.1);
+      color: var(--green);
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 0.2rem 0.6rem;
+      border-radius: var(--radius-pill);
+      margin-left: 0.5rem;
+    }
+
+    /* ── PRISMATIC CARD ──────────────────────────────── */
+    @keyframes rotate-gradient {
+      from { --angle: 0deg; }
+      to   { --angle: 360deg; }
+    }
+
+    @property --angle {
+      syntax: '<angle>';
+      initial-value: 0deg;
+      inherits: false;
+    }
+
+    .prismatic-wrap {
+      padding: 3px;
+      border-radius: calc(var(--radius-card) + 3px);
+      background: conic-gradient(from var(--angle) at 50% 50%, #A3ED6D, #00A972, #4459DD, #FFD1FF, #A3ED6D);
+      animation: rotate-gradient 2s linear infinite;
+      box-shadow: var(--shadow-featured);
+    }
+
+    .prismatic-inner {
+      background: var(--white);
+      border-radius: var(--radius-card);
+      padding: 2rem;
+    }
+
+    /* ── PRICING SECTION ─────────────────────────────── */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      margin-top: 3rem;
+    }
+
+    .pricing-card {
+      background: var(--white);
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--divider);
+    }
+
+    .pricing-card-header {
+      padding: 1.5rem;
+      border-bottom: 1px solid var(--divider);
+    }
+
+    .pricing-brand {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 0.875rem;
+    }
+
+    .pricing-brand.cw { color: var(--green); }
+    .pricing-brand.rc { color: #6366F1; }
+
+    .pricing-card-header h3 {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--forest);
+      margin-bottom: 0.35rem;
+    }
+
+    .pricing-card-header p {
+      font-size: 0.8125rem;
+      color: var(--text-secondary);
+    }
+
+    .pricing-tiers {
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .pricing-tier {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.75rem 1rem;
+      border-radius: 8px;
+      background: var(--cream);
+    }
+
+    .pricing-tier.featured {
+      background: rgba(3, 152, 97, 0.08);
+      border: 1px solid rgba(3, 152, 97, 0.25);
+    }
+
+    .pricing-tier-name {
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .pricing-tier-name small {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 400;
+      color: var(--text-secondary);
+      margin-top: 0.15rem;
+    }
+
+    .pricing-tier-price {
+      font-size: 0.9375rem;
+      font-weight: 700;
+      color: var(--forest);
+      text-align: right;
+    }
+
+    .pricing-tier-price small {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 400;
+      color: var(--text-secondary);
+    }
+
+    .pricing-tier-price.free { color: var(--green); }
+
+    .savings-callout {
+      margin-top: 1.5rem;
+      background: rgba(3, 152, 97, 0.07);
+      border: 1px solid rgba(3, 152, 97, 0.2);
+      border-radius: 8px;
+      padding: 1rem 1.25rem;
+      font-size: 0.8125rem;
+      color: var(--text-primary);
+      line-height: 1.5;
+    }
+
+    .savings-callout strong { color: var(--green); }
+
+    /* ── WIN CARDS ───────────────────────────────────── */
+    .wins-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+      margin-top: 3rem;
+    }
+
+    .win-card {
+      background: var(--white);
+      border-radius: 12px;
+      padding: 1.5rem;
+      border: 1px solid var(--divider);
+      transition: box-shadow var(--transition), transform var(--transition);
+    }
+
+    .win-card:hover {
+      box-shadow: 0 8px 24px rgba(0,63,46,0.1);
+      transform: translateY(-2px);
+    }
+
+    .win-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: rgba(3, 152, 97, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1rem;
+      font-size: 1.125rem;
+    }
+
+    .win-card h4 {
+      font-size: 0.9375rem;
+      font-weight: 700;
+      color: var(--forest);
+      margin-bottom: 0.5rem;
+      line-height: 1.25;
+    }
+
+    .win-card p {
+      font-size: 0.8125rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    /* ── QUOTE SECTION ───────────────────────────────── */
+    .quotes-section { background: var(--white); }
+
+    .quotes-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      margin-top: 3rem;
+    }
+
+    .quote-card {
+      background: var(--cream);
+      border-radius: 12px;
+      padding: 1.5rem;
+      border: 1px solid var(--divider);
+    }
+
+    .quote-mark {
+      font-size: 2rem;
+      line-height: 1;
+      color: var(--green);
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+      display: block;
+    }
+
+    .quote-card p {
+      font-size: 0.875rem;
+      color: var(--text-primary);
+      line-height: 1.65;
+      font-style: italic;
+      margin-bottom: 1.25rem;
+    }
+
+    .quote-attribution {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .quote-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #fff;
+      flex-shrink: 0;
+    }
+
+    .quote-name {
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .quote-title {
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+    }
+
+    /* ── CTA SECTION ─────────────────────────────────── */
+    .cta-section {
+      background: var(--forest);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-section::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(circle, rgba(182, 255, 128, 0.07) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+
+    .cta-inner {
+      max-width: 600px;
+      margin: 0 auto;
+      text-align: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .cta-inner h2 {
+      font-size: clamp(1.75rem, 4vw, 2.5rem);
+      font-weight: 700;
+      color: var(--white);
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+      margin-bottom: 1rem;
+    }
+
+    .cta-inner h2 em {
+      font-style: normal;
+      color: var(--lime);
+    }
+
+    .cta-inner p {
+      font-size: 1rem;
+      color: rgba(255,255,255,0.7);
+      margin-bottom: 2rem;
+      line-height: 1.65;
+    }
+
+    .cta-buttons {
+      display: flex;
+      gap: 0.75rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-lime {
+      background: var(--lime);
+      color: var(--forest);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.875rem;
+      font-weight: 700;
+      padding: 0.625rem 1.375rem;
+      border-radius: var(--radius-btn);
+      border: none;
+      cursor: pointer;
+      transition: opacity var(--transition);
+      text-decoration: none;
+      display: inline-block;
+    }
+    .btn-lime:hover { opacity: 0.88; }
+
+    .btn-ghost {
+      background: transparent;
+      color: rgba(255,255,255,0.85);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.875rem;
+      font-weight: 600;
+      padding: 0.625rem 1.375rem;
+      border-radius: var(--radius-btn);
+      border: 1px solid rgba(255,255,255,0.3);
+      cursor: pointer;
+      transition: border-color var(--transition), color var(--transition);
+      text-decoration: none;
+      display: inline-block;
+    }
+    .btn-ghost:hover { border-color: rgba(255,255,255,0.7); color: #fff; }
+
+    /* ── FEATURED COMPARISON HERO CARDS ─────────────── */
+    .versus-cards {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 1.5rem;
+      align-items: start;
+      margin-top: 3.5rem;
+    }
+
+    .vs-badge {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 3rem;
+    }
+
+    .vs-circle {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: var(--white);
+      border: 2px solid var(--divider);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    .versus-card {
+      background: var(--white);
+      border-radius: 12px;
+      padding: 1.75rem;
+      border: 1px solid var(--divider);
+    }
+
+    .versus-card.featured {
+      border: 2px solid var(--green);
+      box-shadow: var(--shadow-featured);
+    }
+
+    .versus-card-brand {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .versus-card.featured .versus-card-brand { color: var(--green); }
+    .versus-card:not(.featured) .versus-card-brand { color: var(--text-secondary); }
+
+    .featured-dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--green);
+    }
+
+    .versus-card h3 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--forest);
+      margin-bottom: 0.375rem;
+    }
+
+    .versus-card-tagline {
+      font-size: 0.8125rem;
+      color: var(--text-secondary);
+      margin-bottom: 1.25rem;
+      line-height: 1.5;
+    }
+
+    .versus-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .versus-list li {
+      font-size: 0.8125rem;
+      color: var(--text-primary);
+      display: flex;
+      align-items: flex-start;
+      gap: 0.5rem;
+      line-height: 1.5;
+    }
+
+    .versus-list .icon { flex-shrink: 0; margin-top: 1px; }
+
+    /* ── DEAL BREAKER STRIP ──────────────────────────── */
+    .deal-strip {
+      background: rgba(3, 152, 97, 0.06);
+      border: 1px solid rgba(3, 152, 97, 0.18);
+      border-radius: 12px;
+      padding: 1.75rem 2rem;
+      margin-top: 3rem;
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 1.25rem;
+      align-items: center;
+    }
+
+    .deal-strip-icon {
+      width: 48px;
+      height: 48px;
+      background: rgba(3, 152, 97, 0.1);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      flex-shrink: 0;
+    }
+
+    .deal-strip-text h4 {
+      font-size: 0.9375rem;
+      font-weight: 700;
+      color: var(--forest);
+      margin-bottom: 0.35rem;
+    }
+
+    .deal-strip-text p {
+      font-size: 0.8125rem;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+
+    /* ── FOOTER ──────────────────────────────────────── */
+    footer {
+      background: var(--white);
+      border-top: 1px solid var(--divider);
+      padding: 1.5rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    footer p {
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+    }
+
+    /* ── SCROLL ANIMATIONS ───────────────────────────── */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ── RESPONSIVE ──────────────────────────────────── */
+    @media (max-width: 767px) {
+      .stats-inner { grid-template-columns: 1fr; gap: 1.5rem; }
+      .wins-grid { grid-template-columns: 1fr; }
+      .quotes-grid { grid-template-columns: 1fr; }
+      .pricing-grid { grid-template-columns: 1fr; }
+      .versus-cards { grid-template-columns: 1fr; }
+      .vs-badge { display: none; }
+      .tab-bar { flex-wrap: wrap; border-radius: var(--radius-card); }
+    }
+
+    @media (max-width: 991px) {
+      .wins-grid { grid-template-columns: 1fr 1fr; }
+      .quotes-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── NAV ──────────────────────────────────────────── -->
+<nav>
+  <div class="nav-logo">
+    <div class="nav-logo-icon">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+        <circle cx="8" cy="8" r="5.5" stroke="#B6FF80" stroke-width="1.5"/>
+        <line x1="8" y1="4" x2="8" y2="8" stroke="#B6FF80" stroke-width="1.5" stroke-linecap="round"/>
+        <line x1="8" y1="8" x2="10.5" y2="10.5" stroke="#B6FF80" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+    </div>
+    Clockwise
+  </div>
+  <div class="nav-links">
+    <span class="nav-pill">Competitive Comparison</span>
+  </div>
+  <a href="#cta" class="btn-primary">Get started free</a>
+</nav>
+
+<!-- ── HERO ─────────────────────────────────────────── -->
+<section class="hero dot-grid">
+  <div class="hero-eyebrow">
+    <div class="hero-eyebrow-dot"></div>
+    Clockwise vs. Reclaim.ai
+  </div>
+  <h1>Your team needs more than<br/><em>a personal AI calendar.</em></h1>
+  <p class="hero-sub">Reclaim optimizes your schedule. Clockwise optimizes your organization. One tool thinks in individuals. The other thinks in teams.</p>
+  <div class="hero-ctas">
+    <a href="#cta" class="btn-primary">Start free — no IT required</a>
+    <a href="#comparison" class="btn-secondary">See the full comparison</a>
+  </div>
+</section>
+
+<!-- ── STATS BAR ─────────────────────────────────────── -->
+<div class="stats-bar">
+  <div class="stats-inner">
+    <div class="fade-up">
+      <div class="stat-value"><span class="counter" data-target="8">0</span>M+</div>
+      <div class="stat-label">hours of Focus Time protected for teams</div>
+    </div>
+    <div class="fade-up">
+      <div class="stat-value"><span class="counter" data-target="40">0</span>K+</div>
+      <div class="stat-label">organizations trust Clockwise</div>
+    </div>
+    <div class="fade-up">
+      <div class="stat-value"><span class="counter" data-target="160">0</span>M</div>
+      <div class="stat-label">calendar data points analyzed daily</div>
+    </div>
+  </div>
+</div>
+
+<!-- ── VERSUS OVERVIEW ───────────────────────────────── -->
+<section>
+  <div class="section-inner">
+    <div class="section-label">The core difference</div>
+    <h2 class="section-title">Individual optimization vs. team optimization.</h2>
+    <p class="section-sub">Reclaim is built for you. Clockwise is built for your entire organization — and everyone on it at once.</p>
+
+    <div class="versus-cards">
+      <!-- Clockwise -->
+      <div class="versus-card featured fade-up">
+        <div class="versus-card-brand">
+          <div class="featured-dot"></div>
+          Clockwise
+        </div>
+        <h3>Designed for teams.</h3>
+        <p class="versus-card-tagline">Runs 1M+ permutations daily across your entire org to find the schedule that works for everyone — simultaneously.</p>
+        <ul class="versus-list">
+          <li><span class="icon check">✓</span> Org-wide calendar optimization in real time</li>
+          <li><span class="icon check">✓</span> Teams plan at <strong>$6.75/user/month</strong> — 48–122% cheaper than Reclaim</li>
+          <li><span class="icon check">✓</span> SOC 2 Type II, GDPR, CCPA, SCIM, SSO</li>
+          <li><span class="icon check">✓</span> G2 ease-of-use score: <strong>9.2 / 10</strong></li>
+          <li><span class="icon check">✓</span> Adopted by Atlassian, Asana, Uber, Intercom</li>
+          <li><span class="icon check">✓</span> Near-instant onboarding — no IT required to start</li>
+        </ul>
+      </div>
+
+      <div class="vs-badge">
+        <div class="vs-circle">VS</div>
+      </div>
+
+      <!-- Reclaim -->
+      <div class="versus-card fade-up">
+        <div class="versus-card-brand">Reclaim.ai</div>
+        <h3>Built for individuals.</h3>
+        <p class="versus-card-tagline">Strong personal AI scheduling — but enterprise deployment costs 48–122% more per seat with key team features gated to higher tiers.</p>
+        <ul class="versus-list">
+          <li><span class="icon cross">✗</span> Optimizes one calendar at a time, not across teams</li>
+          <li><span class="icon cross">✗</span> Team features require Business plan at <strong>$15/seat/mo</strong></li>
+          <li><span class="icon cross">✗</span> G2 ease-of-use score: 8.9 / 10</li>
+          <li><span class="icon partial">◐</span> Meeting analytics: G2 score 10.0 — but individual-only</li>
+          <li><span class="icon cross">✗</span> Rescheduling re-runs continuously (individual benefit, no team coordination)</li>
+          <li><span class="icon partial">◐</span> Generous free tier — but meaningful team deployment requires Business+</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="deal-strip fade-up">
+      <div class="deal-strip-icon">💡</div>
+      <div class="deal-strip-text">
+        <h4>The key insight for buying decisions</h4>
+        <p>Reclaim's free tier is compelling for individual evaluation — but deploying it meaningfully across a team requires their Business plan at $15/seat/month. A 20-person team pays <strong>$300/month on Reclaim vs. $135/month on Clockwise</strong>. That's not a rounding error.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FULL COMPARISON TABLE ─────────────────────────── -->
+<section id="comparison" style="background: var(--white); padding-top: 4rem; padding-bottom: 4rem;">
+  <div class="section-inner">
+    <div class="section-label">Feature by feature</div>
+    <h2 class="section-title">Every detail, side by side.</h2>
+    <p class="section-sub">Use the tabs to explore by category.</p>
+
+    <div class="tab-bar" id="tabBar">
+      <button class="tab-btn active" data-tab="overview">Overview</button>
+      <button class="tab-btn" data-tab="team">Team Features</button>
+      <button class="tab-btn" data-tab="pricing">Pricing</button>
+      <button class="tab-btn" data-tab="security">Security & Compliance</button>
+    </div>
+
+    <div class="comparison-wrap">
+
+      <!-- OVERVIEW TAB -->
+      <div class="tab-panel active" id="tab-overview">
+        <table class="compare-table">
+          <thead>
+            <tr>
+              <th style="width: 42%;">Feature</th>
+              <th class="col-cw">Clockwise</th>
+              <th>Reclaim.ai</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="category-row"><td colspan="3">AI Scheduling</td></tr>
+            <tr>
+              <td>Automated Focus Time protection</td>
+              <td><span class="check">✓</span></td>
+              <td><span class="check">✓</span></td>
+            </tr>
+            <tr>
+              <td>Focus Time range</td>
+              <td><strong>1 week</strong></td>
+              <td><strong>Up to 12 weeks</strong> (Business+)</td>
+            </tr>
+            <tr>
+              <td>Calendar re-optimization frequency</td>
+              <td>Once daily (4 PM)</td>
+              <td>Continuously</td>
+            </tr>
+            <tr>
+              <td>AI task scheduling (priority-based)</td>
+              <td><span class="cross">✗</span></td>
+              <td><span class="check">✓</span></td>
+            </tr>
+            <tr>
+              <td>Intelligent scheduling links</td>
+              <td><span class="check">✓</span></td>
+              <td><span class="check">✓</span> (3 on Starter, unlimited on Business)</td>
+            </tr>
+            <tr>
+              <td>Smart meeting breaks</td>
+              <td><span class="check">✓</span></td>
+              <td><span class="check">✓</span></td>
+            </tr>
+            <tr class="category-row"><td colspan="3">Team Coordination</td></tr>
+            <tr>
+              <td>Multi-person calendar optimization <span class="badge-win">✦ Clockwise wins</span></td>
+              <td><span class="check">✓</span> — entire org simultaneously</td>
+              <td><span class="cross">✗</span> — individual only</td>
+            </tr>
+            <tr>
+              <td>No-meeting day enforcement</td>
+              <td><span class="check">✓</span></td>
+              <td><span class="check">✓</span></td>
+            </tr>
+            <tr>
+              <td>Meeting conflict resolution across teams</td>
+              <td><span class="check">✓</span></td>
+              <td><span class="cross">✗</span></td>
+            </tr>
+            <tr>
+              <td>People analytics & team time health</td>
+              <td><span class="partial">◐</span> G2: 6.0/10</td>
+              <td><span class="check">✓</span> G2: 10.0/10</td>
+            </tr>
+            <tr class="category-row"><td colspan="3">Platform & Integrations</td></tr>
+            <tr>
+              <td>Google Calendar support</td>
+              <td><span class="check">✓</span> Full</td>
+              <td><span class="check">✓</span> Full</td>
+            </tr>
+            <tr>
+              <td>Microsoft Outlook / Office 365</td>
+              <td><span class="partial">◐</span> Beta</td>
+              <td><span class="check">✓</span> Full (Aug 2025)</td>
+            </tr>
+            <tr>
+              <td>Slack integration</td>
+              <td><span class="check">✓</span></td>
+              <td><span class="check">✓</span></td>
+            </tr>
+            <tr>
+              <td>Task tool integrations (Asana, Jira, Linear)</td>
+              <td><span class="cross">✗</span> Asana retired Jan 2025</td>
+              <td><span class="check">✓</span> Jira, Asana, Linear, ClickUp, Todoist</td>
+            </tr>
+            <tr>
+              <td>G2 ease-of-use score <span class="badge-win">✦ Clockwise wins</span></td>
+              <td><strong>9.2 / 10</strong></td>
+              <td>8.9 / 10</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- TEAM FEATURES TAB -->
+      <div class="tab-panel" id="tab-team">
+        <table class="compare-table">
+          <thead>
+            <tr>
+              <th style="width: 42%;">Team Feature</th>
+              <th class="col-cw">Clockwise</th>
+              <th>Reclaim.ai</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="category-row"><td colspan="3">Deployment & Administration</td></tr>
+            <tr>
+              <td>Admin dashboard</td>
+              <td><span class="check">✓</span></td>
+              <td><span class="check">✓</span></td>
+            </tr>
+            <tr>
+              <td>Delegated calendar access</td>
+              <td><span class="check">✓</span></td>
+              <td><span class="check">✓</span> Business plan only ($15/seat)</td>
+            </tr>
+            <tr>
+              <td>Org-wide policy enforcement</td>
+              <td><span class="check">✓</span> Enterprise</td>
+              <td><span class="check">✓</span> Enterprise (100+ seats, annual only)</td>
+            </tr>
+            <tr>
+              <td>Domain capture / auto-provisioning</td>
+              <td><span class="check">✓</span> Enterprise</td>
+              <td><span class="check">✓</span> Enterprise</td>
+            </tr>
+            <tr>
+              <td>No minimum seat requirement</td>
+              <td><span class="check">✓</span></td>
+              <td><span class="check">✓</span></td>
+            </tr>
+            <tr class="category-row"><td colspan="3">Meeting Intelligence</td></tr>
+            <tr>
+              <td>Automatic meeting rescheduling across team</td>
+              <td><span class="check">✓</span> — org-wide coordination</td>
+              <td><span class="cross">✗</span> — rescheduling is per-individual</td>
+            </tr>
+            <tr>
+              <td>Focus Time analytics by team <span class="badge-win">✦ Clockwise wins</span></td>
+              <td><span class="check">✓</span></td>
+              <td><span class="partial">◐</span> Individual-only analytics</td>
+            </tr>
+            <tr>
+              <td>Meeting load reporting</td>
+              <td><span class="check">✓</span></td>
+              <td><span class="check">✓</span> (stronger individual-level data)</td>
+            </tr>
+            <tr>
+              <td>Executive assistant / delegate scheduling</td>
+              <td><span class="check">✓</span></td>
+              <td><span class="check">✓</span> Business+</td>
+            </tr>
+            <tr class="category-row"><td colspan="3">Change Management & Adoption</td></tr>
+            <tr>
+              <td>Time to value <span class="badge-win">✦ Clockwise wins</span></td>
+              <td>Near-instant, no IT required</td>
+              <td>Moderate setup; habits/tasks require calibration</td>
+            </tr>
+            <tr>
+              <td>Adoption rate at enterprise accounts</td>
+              <td>90%+ at Segment; 4,000+ at Atlassian</td>
+              <td>No published org-scale case studies</td>
+            </tr>
+            <tr>
+              <td>Free tier usable for team evaluation</td>
+              <td><span class="cross">✗</span> Highly restricted</td>
+              <td><span class="check">✓</span> Generous free tier</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- PRICING TAB -->
+      <div class="tab-panel" id="tab-pricing">
+        <table class="compare-table">
+          <thead>
+            <tr>
+              <th style="width: 28%;">Plan</th>
+              <th class="col-cw">Clockwise</th>
+              <th>Reclaim.ai</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Free / Lite tier</td>
+              <td>Yes — very limited</td>
+              <td>Yes — generous, unlimited tasks</td>
+            </tr>
+            <tr>
+              <td>Entry paid plan (per seat/mo, annual)</td>
+              <td><strong>$6.75</strong> — Teams</td>
+              <td><strong>$10.00</strong> — Starter (48% more expensive)</td>
+            </tr>
+            <tr>
+              <td>Mid-tier plan (per seat/mo, annual) <span class="badge-win">✦ Clockwise wins</span></td>
+              <td><strong>$11.50</strong> — Business</td>
+              <td><strong>$15.00</strong> — Business (30% more expensive)</td>
+            </tr>
+            <tr>
+              <td>Enterprise plan</td>
+              <td>Custom pricing</td>
+              <td><strong>$22.00</strong>/seat/mo — 100+ seats, annual only</td>
+            </tr>
+            <tr>
+              <td>20-person team, annual cost <span class="badge-win">✦ Clockwise wins</span></td>
+              <td><strong>~$1,620/year</strong></td>
+              <td><strong>~$3,600/year</strong> for equivalent team features (Business)</td>
+            </tr>
+            <tr>
+              <td>Key team features unlock at</td>
+              <td>Teams plan ($6.75)</td>
+              <td>Business plan ($15) — delegated access, 12-week range, webhooks</td>
+            </tr>
+            <tr>
+              <td>Enterprise minimum seats</td>
+              <td>Flexible</td>
+              <td>100+ seats required</td>
+            </tr>
+            <tr>
+              <td>Annual-only billing required</td>
+              <td>Optional (monthly available)</td>
+              <td>Enterprise: annual only</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="deal-strip" style="margin-top: 1.5rem;">
+          <div class="deal-strip-icon">💰</div>
+          <div class="deal-strip-text">
+            <h4>Real cost at scale</h4>
+            <p>A 50-person team fully deployed on Reclaim Business pays ~$9,000/year. The same team on Clockwise Business pays ~$6,900/year — and gets org-wide meeting coordination that Reclaim doesn't offer at any price tier.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- SECURITY TAB -->
+      <div class="tab-panel" id="tab-security">
+        <table class="compare-table">
+          <thead>
+            <tr>
+              <th style="width: 42%;">Security & Compliance</th>
+              <th class="col-cw">Clockwise</th>
+              <th>Reclaim.ai</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="category-row"><td colspan="3">Certifications</td></tr>
+            <tr>
+              <td>SOC 2 Type II <span class="badge-win">✦ Clockwise wins</span></td>
+              <td><span class="check">✓</span> Fully published</td>
+              <td><span class="check">✓</span></td>
+            </tr>
+            <tr>
+              <td>GDPR compliance</td>
+              <td><span class="check">✓</span> Full + configurable DPA</td>
+              <td><span class="partial">◐</span> Present, less transparent</td>
+            </tr>
+            <tr>
+              <td>CCPA compliance</td>
+              <td><span class="check">✓</span></td>
+              <td><span class="partial">◐</span> Limited public documentation</td>
+            </tr>
+            <tr>
+              <td>Standard Contractual Clauses (SCC)</td>
+              <td><span class="check">✓</span></td>
+              <td><span class="partial">◐</span> Not prominently documented</td>
+            </tr>
+            <tr class="category-row"><td colspan="3">Enterprise IT Requirements</td></tr>
+            <tr>
+              <td>SAML / SSO</td>
+              <td><span class="check">✓</span> Enterprise</td>
+              <td><span class="check">✓</span> Enterprise</td>
+            </tr>
+            <tr>
+              <td>SCIM provisioning / de-provisioning</td>
+              <td><span class="check">✓</span> Enterprise</td>
+              <td><span class="check">✓</span> Enterprise</td>
+            </tr>
+            <tr>
+              <td>Custom Data Processing Agreement</td>
+              <td><span class="check">✓</span></td>
+              <td><span class="partial">◐</span> On request</td>
+            </tr>
+            <tr>
+              <td>Data residency options</td>
+              <td><span class="check">✓</span></td>
+              <td>Not documented</td>
+            </tr>
+            <tr class="category-row"><td colspan="3">Ownership & Trust</td></tr>
+            <tr>
+              <td>Independent company</td>
+              <td><span class="check">✓</span> (Salesforce acquisition)</td>
+              <td><span class="cross">✗</span> Acquired by Dropbox, Aug 2024</td>
+            </tr>
+            <tr>
+              <td>Compliance transparency</td>
+              <td>Proactively documented</td>
+              <td>Available but less prominent</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+    </div><!-- /comparison-wrap -->
+  </div>
+</section>
+
+<!-- ── WHY CLOCKWISE WINS ─────────────────────────────── -->
+<section class="dot-grid">
+  <div class="section-inner">
+    <div class="section-label">Why teams choose Clockwise</div>
+    <h2 class="section-title">Time is a shared resource.<br/>Treat it like one.</h2>
+    <p class="section-sub">Reclaim helps individuals protect their time. Clockwise helps entire organizations reclaim theirs — at once.</p>
+
+    <div class="wins-grid">
+      <div class="win-card fade-up">
+        <div class="win-icon">🏢</div>
+        <h4>Org-wide intelligence</h4>
+        <p>Clockwise solves multi-party optimization problems. Reclaim doesn't. One tool sees the whole board — the other sees one piece.</p>
+      </div>
+      <div class="win-card fade-up">
+        <div class="win-icon">💰</div>
+        <h4>48–122% cheaper to deploy</h4>
+        <p>Clockwise Teams starts at $6.75/seat/month. To get equivalent team features on Reclaim, you're paying $15/seat — for a tool that doesn't coordinate across your org.</p>
+      </div>
+      <div class="win-card fade-up">
+        <div class="win-icon">⚡</div>
+        <h4>Near-instant time to value</h4>
+        <p>No calibration period, no task importing, no learning curve. Teams go live in minutes. Atlassian had 4,000+ users on Clockwise within a single quarter.</p>
+      </div>
+      <div class="win-card fade-up">
+        <div class="win-icon">🔒</div>
+        <h4>Enterprise-grade compliance</h4>
+        <p>SOC 2 Type II, GDPR, CCPA, SCC, SCIM, SSO — all proactively documented. IT doesn't need to chase down a compliance checklist.</p>
+      </div>
+      <div class="win-card fade-up">
+        <div class="win-icon">📊</div>
+        <h4>ROI you can report</h4>
+        <p>Clockwise surfaces team-level Focus Time data automatically — hours protected, conflicts resolved. No manual calculations before your next all-hands.</p>
+      </div>
+      <div class="win-card fade-up">
+        <div class="win-icon">🎯</div>
+        <h4>Built for engineering teams</h4>
+        <p>Developer velocity depends on uninterrupted time. Clockwise protects it at the team level — not just for whoever remembered to block their calendar first.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── PRICING SECTION ───────────────────────────────── -->
+<section style="background: var(--white);">
+  <div class="section-inner">
+    <div class="section-label">Pricing</div>
+    <h2 class="section-title">The math isn't close.</h2>
+    <p class="section-sub">Reclaim's free tier looks appealing — until you calculate what meaningful team deployment actually costs.</p>
+
+    <div class="pricing-grid">
+      <!-- Clockwise -->
+      <div style="position:relative;">
+        <div class="prismatic-wrap fade-up">
+          <div class="prismatic-inner">
+            <div class="pricing-card-header" style="border:none; padding-bottom:0.5rem;">
+              <div class="pricing-brand cw">Clockwise</div>
+              <h3>Priced for teams.</h3>
+              <p>All key team features unlock at the entry paid tier.</p>
+            </div>
+            <div class="pricing-tiers">
+              <div class="pricing-tier">
+                <div class="pricing-tier-name">Free<small>Limited features</small></div>
+                <div class="pricing-tier-price free">$0</div>
+              </div>
+              <div class="pricing-tier featured">
+                <div class="pricing-tier-name">Teams<small>Full team optimization</small></div>
+                <div class="pricing-tier-price">$6.75<small>/seat/mo, annual</small></div>
+              </div>
+              <div class="pricing-tier">
+                <div class="pricing-tier-name">Business<small>Admin controls + SSO</small></div>
+                <div class="pricing-tier-price">$11.50<small>/seat/mo, annual</small></div>
+              </div>
+              <div class="pricing-tier">
+                <div class="pricing-tier-name">Enterprise<small>Custom security & DPA</small></div>
+                <div class="pricing-tier-price">Custom</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Reclaim -->
+      <div class="pricing-card fade-up">
+        <div class="pricing-card-header">
+          <div class="pricing-brand rc">Reclaim.ai</div>
+          <h3>Individual pricing, team costs.</h3>
+          <p>Team features are gated to Business tier — 122% more than Clockwise Teams.</p>
+        </div>
+        <div class="pricing-tiers">
+          <div class="pricing-tier">
+            <div class="pricing-tier-name">Lite<small>Individual, 1 seat</small></div>
+            <div class="pricing-tier-price free">$0</div>
+          </div>
+          <div class="pricing-tier">
+            <div class="pricing-tier-name">Starter<small>Up to 10 seats</small></div>
+            <div class="pricing-tier-price">$10<small>/seat/mo, annual</small></div>
+          </div>
+          <div class="pricing-tier" style="background: rgba(220,50,50,0.05); border: 1px solid rgba(220,50,50,0.15);">
+            <div class="pricing-tier-name">Business<small>Full team features unlock here</small></div>
+            <div class="pricing-tier-price" style="color: #C5392E;">$15<small>/seat/mo, annual</small></div>
+          </div>
+          <div class="pricing-tier">
+            <div class="pricing-tier-name">Enterprise<small>100+ seats, annual only</small></div>
+            <div class="pricing-tier-price">$22<small>/seat/mo, annual</small></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="savings-callout fade-up">
+      <strong>20-person team, annual comparison:</strong> Clockwise Teams = <strong>~$1,620/year</strong>. Reclaim Business (where team features like delegated access and 12-week scheduling range unlock) = <strong>~$3,600/year</strong>. Clockwise saves $1,980/year — and delivers team-wide calendar coordination Reclaim can't match at any price.
+    </div>
+  </div>
+</section>
+
+<!-- ── CUSTOMER QUOTES ───────────────────────────────── -->
+<section class="quotes-section">
+  <div class="section-inner">
+    <div class="section-label">From the people using it</div>
+    <h2 class="section-title">94,492 hours. One team. One quarter.</h2>
+    <p class="section-sub">These aren't projections. They're published case study results from real Clockwise customers.</p>
+
+    <div class="quotes-grid">
+      <div class="quote-card fade-up">
+        <span class="quote-mark">"</span>
+        <p>Calendar debt adds up over time. Clockwise gives us a way to keep the debt from compounding — automatically, across the whole team.</p>
+        <div class="quote-attribution">
+          <div class="quote-avatar" style="background: #039861;">SR</div>
+          <div>
+            <div class="quote-name">Sri Raghavan</div>
+            <div class="quote-title">Engineering Manager · Asana</div>
+          </div>
+        </div>
+      </div>
+      <div class="quote-card fade-up">
+        <span class="quote-mark">"</span>
+        <p>Clockwise has become part of our company culture. The scale at which it operates across 4,000 employees is something we couldn't replicate manually.</p>
+        <div class="quote-attribution">
+          <div class="quote-avatar" style="background: #003F2E;">AW</div>
+          <div>
+            <div class="quote-name">Alex White</div>
+            <div class="quote-title">Senior Engineering Manager · Atlassian</div>
+          </div>
+        </div>
+      </div>
+      <div class="quote-card fade-up">
+        <span class="quote-mark">"</span>
+        <p>Focus Time became a pipeline OKR for us. We achieved 90% adoption among sales leadership within the first quarter of deployment.</p>
+        <div class="quote-attribution">
+          <div class="quote-avatar" style="background: #4459DD;">MS</div>
+          <div>
+            <div class="quote-name">Michael</div>
+            <div class="quote-title">Field Sales Strategy Manager · Segment</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CTA ───────────────────────────────────────────── -->
+<section class="cta-section" id="cta">
+  <div class="cta-inner">
+    <h2>Your calendar doesn't<br/>have to <em>suck.</em></h2>
+    <p>Start free. No IT team required. See the Focus Time your team is leaving on the table — and get it back.</p>
+    <div class="cta-buttons">
+      <a href="#" class="btn-lime">Get started free</a>
+      <a href="#" class="btn-ghost">Talk to the team</a>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ────────────────────────────────────────── -->
+<footer>
+  <p>© 2026 Clockwise. Make time for what matters.</p>
+  <p style="color: var(--border); font-size: 0.7rem;">Competitive data sourced from G2, Capterra, and published pricing pages · March 2026</p>
+</footer>
+
+<script>
+  /* ── TABS ── */
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const target = btn.dataset.tab;
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('tab-' + target).classList.add('active');
+    });
+  });
+
+  /* ── SCROLL FADE-IN ── */
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  /* ── COUNTER ANIMATION ── */
+  const counterObserver = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        const el = e.target;
+        const target = parseInt(el.dataset.target);
+        let current = 0;
+        const step = target / 45;
+        const timer = setInterval(() => {
+          current += step;
+          if (current >= target) {
+            el.textContent = target;
+            clearInterval(timer);
+          } else {
+            el.textContent = Math.floor(current);
+          }
+        }, 18);
+        counterObserver.unobserve(el);
+      }
+    });
+  }, { threshold: 0.5 });
+
+  document.querySelectorAll('.counter').forEach(el => counterObserver.observe(el));
+</script>
+</body>
+</html>
